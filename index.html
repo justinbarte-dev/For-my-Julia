@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can I Court You?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+font-family:'Poppins',sans-serif;
+background:#000;
+color:white;
+}
+
+/* VIDEO BACKGROUND */
+
+video{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-3;
+}
+
+.overlay{
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.55);
+z-index:-2;
+}
+
+/* INTRO */
+
+#intro{
+position:fixed;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(135deg,#020617,#0f172a);
+z-index:9999;
+transition:2s;
+}
+
+#intro h1{
+font-family:'Playfair Display',serif;
+font-size:4rem;
+letter-spacing:4px;
+animation:glow 2s infinite alternate;
+}
+
+#intro p{
+margin-top:20px;
+font-size:1.2rem;
+opacity:.8;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px white;
+}
+to{
+text-shadow:
+0 0 20px white,
+0 0 40px pink,
+0 0 80px pink;
+}
+}
+
+/* ENVELOPE */
+
+#envelopeScreen{
+position:fixed;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:rgba(0,0,0,.8);
+z-index:9998;
+}
+
+.envelope{
+font-size:120px;
+cursor:pointer;
+animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+50%{
+transform:translateY(-15px);
+}
+}
+
+.openText{
+margin-top:20px;
+font-size:1.2rem;
+}
+
+/* MAIN CARD */
+
+.container{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:90%;
+max-width:1100px;
+
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+
+border-radius:30px;
+padding:40px;
+
+border:1px solid rgba(255,255,255,.15);
+box-shadow:0 0 50px rgba(255,255,255,.1);
+
+display:none;
+animation:fadeIn 2s;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translate(-50%,-45%);
+}
+to{
+opacity:1;
+transform:translate(-50%,-50%);
+}
+}
+
+.title{
+font-family:'Playfair Display',serif;
+font-size:3rem;
+text-align:center;
+margin-bottom:25px;
+}
+
+/* PHOTOS */
+
+.gallery{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+margin-bottom:30px;
+}
+
+.gallery img{
+width:250px;
+height:320px;
+object-fit:cover;
+border-radius:20px;
+border:3px solid rgba(255,255,255,.2);
+transition:.5s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* TYPEWRITER */
+
+.message{
+font-size:1.1rem;
+line-height:1.9;
+text-align:center;
+max-width:850px;
+margin:auto;
+min-height:170px;
+}
+
+/* BUTTONS */
+
+.buttons{
+margin-top:35px;
+display:flex;
+justify-content:center;
+gap:20px;
+position:relative;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:50px;
+font-size:1rem;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.yesBtn{
+background:white;
+color:black;
+}
+
+.yesBtn:hover{
+transform:translateY(-5px);
+}
+
+.noBtn{
+background:#ff4d6d;
+color:white;
+position:relative;
+}
+
+.result{
+text-align:center;
+font-size:2rem;
+font-family:'Playfair Display',serif;
+margin-top:25px;
+display:none;
+}
+
+/* HEARTS */
+
+.heart{
+position:absolute;
+color:pink;
+animation:heartFall linear infinite;
+}
+
+@keyframes heartFall{
+0%{
+transform:translateY(-100px);
+}
+100%{
+transform:translateY(110vh);
+}
+}
+
+/* BUTTERFLIES */
+
+.butterfly{
+position:absolute;
+color:white;
+animation:butterflyFall linear infinite;
+}
+
+@keyframes butterflyFall{
+0%{
+transform:translateY(-100px) rotate(0deg);
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+/* FLOWERS */
+
+.flower{
+position:absolute;
+animation:flowerFloat linear infinite;
+}
+
+@keyframes flowerFloat{
+0%{
+transform:translateY(110vh) rotate(0deg);
+}
+100%{
+transform:translateY(-100px) rotate(360deg);
+}
+}
+
+@media(max-width:768px){
+
+.title{
+font-size:2rem;
+}
+
+.gallery img{
+width:200px;
+height:260px;
+}
+
+}
+
+#musicToggle{
+position:fixed;top:20px;right:20px;z-index:10000;
+padding:10px 18px;border:none;border-radius:30px;
+cursor:pointer;font-weight:600;
+background:rgba(255,255,255,.15);color:white;
+backdrop-filter:blur(10px);
+}
+</style>
+</head>
+<body>
+
+<!-- CHANGE THESE FILES -->
+<video autoplay muted loop>
+<source src="romantic-jeje.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<audio id="bgMusic" loop preload="auto">
+<source src="jeje.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle">🔊 Music On</button>
+
+<!-- INTRO -->
+<div id="intro">
+<h1>For my julia
+ ✨</h1>
+<p>A message from my heart...</p>
+</div>
+
+<!-- ENVELOPE -->
+<div id="envelopeScreen">
+<div class="envelope" onclick="openLetter()">💌</div>
+<div class="openText">Click the letter to open</div>
+</div>
+
+<!-- MAIN -->
+<div class="container" id="mainCard">
+
+<h1 class="title">Can I Court You? 🌹</h1>
+
+<div class="gallery">
+<img src="aldrich.jpg">
+<img src="aldrich.jpg">
+</div>
+
+<div class="message" id="message"></div>
+
+<div class="buttons">
+
+<button class="yesBtn" onclick="accept()">
+💖 Yes
+</button>
+
+<button class="noBtn" id="noBtn">
+😅 No
+</button>
+
+</div>
+
+<div class="result" id="result">
+🌹 Thank You For Giving Me A Chance 🌹
+</div>
+
+</div>
+
+<script>
+
+/* INTRO */
+
+setTimeout(()=>{
+document.getElementById("intro").style.opacity="0";
+
+setTimeout(()=>{
+document.getElementById("intro").style.display="none";
+document.getElementById("envelopeScreen").style.display="flex";
+},2000);
+
+},5000);
+
+/* OPEN LETTER */
+
+function openLetter(){
+
+document.getElementById("envelopeScreen").style.display="none";
+document.getElementById("mainCard").style.display="block";
+
+const bgMusic=document.getElementById("bgMusic");
+bgMusic.volume=0.5;
+bgMusic.play().catch(()=>{});
+
+typeWriter();
+}
+
+/* TYPEWRITER MESSAGE */
+
+const text=
+"From the moment you came into my life, everything felt a little brighter. Your smile, your kindness, and the way you make ordinary moments feel special have become something I treasure deeply. Every day, I find myself admiring you more and more. Today, I just want to be honest with my feelings. I genuinely like you, and I would love the opportunity to know you better, create beautiful memories together, and make you feel appreciated every single day. So with all sincerity in my heart... Can I court you? 🌹";
+
+let i=0;
+
+function typeWriter(){
+
+if(i<text.length){
+
+document.getElementById("message").innerHTML+=text.charAt(i);
+
+i++;
+setTimeout(typeWriter,35);
+
+}
+
+}
+
+/* YES BUTTON */
+
+function accept(){
+
+document.getElementById("result").style.display="block";
+
+for(let x=0;x<50;x++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=(20+Math.random()*25)+"px";
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+}
+
+}
+
+/* RUNAWAY NO BUTTON */
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+const x=Math.random()*300-150;
+const y=Math.random()*200-100;
+
+noBtn.style.transform=
+`translate(${x}px,${y}px)`;
+
+});
+
+/* WHITE BUTTERFLIES */
+
+for(let x=0;x<35;x++){
+
+let b=document.createElement("div");
+
+b.className="butterfly";
+b.innerHTML="🦋";
+
+b.style.left=Math.random()*100+"%";
+b.style.fontSize=(15+Math.random()*20)+"px";
+b.style.animationDuration=(8+Math.random()*10)+"s";
+
+document.body.appendChild(b);
+}
+
+/* FLOWERS */
+
+for(let x=0;x<30;x++){
+
+let f=document.createElement("div");
+
+f.className="flower";
+f.innerHTML="🌸";
+
+f.style.left=Math.random()*100+"%";
+f.style.fontSize=(15+Math.random()*25)+"px";
+f.style.animationDuration=(12+Math.random()*10)+"s";
+
+document.body.appendChild(f);
+}
+
+
+const bgMusic=document.getElementById("bgMusic");
+const musicToggle=document.getElementById("musicToggle");
+musicToggle.addEventListener("click",()=>{
+if(bgMusic.paused){bgMusic.play();musicToggle.innerHTML="🔊 Music On";}
+else{bgMusic.pause();musicToggle.innerHTML="🔇 Music Off";}
+});
+</script>
+
+</body>
+</html>
